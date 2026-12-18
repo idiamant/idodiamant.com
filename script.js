@@ -240,12 +240,9 @@
 
       try {
         const url = new URL(window.location.href);
-        if (normalized === 'he') {
-          url.searchParams.set('lang', 'he');
-        } else {
-          url.searchParams.delete('lang');
-        }
-        window.history.replaceState(null, '', url.toString());
+        url.searchParams.delete('lang');
+        url.pathname = normalized === 'he' ? '/he/' : '/';
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
       } catch (_) {}
     }
   };
@@ -259,17 +256,21 @@
     });
   });
 
-  // Initialize language from URL (?lang=he|en) or saved localStorage preference
+  // Initialize language: /he/ path wins, then ?lang= query param, then saved preference
   const detectInitialLang = () => {
     try {
+      const path = window.location.pathname || '/';
+      if (/^\/he(\/|$)/.test(path)) return { lang: 'he', syncUrl: false };
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get('lang');
-      if (urlLang === 'he' || urlLang === 'en') return urlLang;
+      if (urlLang === 'he' || urlLang === 'en') return { lang: urlLang, syncUrl: true };
       const saved = localStorage.getItem('idodiamant-lang');
-      if (saved === 'he' || saved === 'en') return saved;
+      if (saved === 'he') return { lang: 'he', syncUrl: true };
+      if (saved === 'en') return { lang: 'en', syncUrl: false };
     } catch (_) {}
-    return 'en';
+    return { lang: 'en', syncUrl: false };
   };
 
-  applyLanguage(detectInitialLang(), false);
+  const initial = detectInitialLang();
+  applyLanguage(initial.lang, initial.syncUrl);
 })();

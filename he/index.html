@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>עידו דיאמנט — Senior SRE ב-Google (Waze)</title>
+  <meta
+    name="description"
+    content="עידו דיאמנט — Senior SRE ב-Google השומר ש-Waze תרוץ חלק ובאמינות ברחבי העולם. יותר מעשרים שנה ב-SRE, DevOps, הובלת צוותי פיתוח, יזמות ובנייה בידיים. כפר סבא."
+  />
+  <meta name="author" content="עידו דיאמנט" />
+  <meta name="theme-color" content="#0b0d0f" />
+  <link rel="canonical" href="https://idodiamant.com/he/" />
+  <link rel="alternate" hreflang="en" href="https://idodiamant.com/" />
+  <link rel="alternate" hreflang="he" href="https://idodiamant.com/he/" />
+  <link rel="alternate" hreflang="x-default" href="https://idodiamant.com/" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+
+  <!-- Open Graph / WhatsApp / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="עידו דיאמנט" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://idodiamant.com/he/" />
+  <meta property="og:title" content="עידו דיאמנט — Senior SRE ב-Google (Waze)" />
+  <meta
+    property="og:description"
+    content="שומר ש-Waze תרוץ חלק ובאמינות עבור מיליונים — כולל החברים והמשפחה שלי. Senior SRE ב-Google, בונה ויוצר מכפר סבא."
+  />
+  <meta property="og:image" content="https://idodiamant.com/assets/og-image-he.jpg" />
+  <meta property="og:image:secure_url" content="https://idodiamant.com/assets/og-image-he.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta
+    property="og:image:alt"
+    content="עידו דיאמנט — Senior SRE ב-Google (Waze), כפר סבא ותל אביב, ישראל"
+  />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="עידו דיאמנט — Senior SRE ב-Google (Waze)" />
+  <meta
+    name="twitter:description"
+    content="שומר ש-Waze תרוץ חלק ובאמינות עבור מיליונים — כולל החברים והמשפחה שלי. Senior SRE ב-Google, בונה ויוצר מכפר סבא."
+  />
+  <meta name="twitter:image" content="https://idodiamant.com/assets/og-image-he.jpg" />
+  <meta
+    name="twitter:image:alt"
+    content="עידו דיאמנט — Senior SRE ב-Google (Waze), כפר סבא ותל אביב, ישראל"
+  />
+
+  <!-- Apply path, URL, or saved language direction before paint -->
+  <script>
+    (function () {
+      try {
+        var path = window.location.pathname || '/';
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var saved = localStorage.getItem('idodiamant-lang');
+        var lang = /^\/he(\/|$)/.test(path)
+          ? 'he'
+          : (urlLang === 'he' || urlLang === 'en' ? urlLang : (saved === 'he' ? 'he' : 'en'));
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">דילוג לתוכן</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Ido Diamant home" data-i18n-aria="brandHome">
+        <span data-i18n="brandName">עידו דיאמנט</span>
+        <span class="brand-domain" dir="ltr">idodiamant.com</span>
+      </a>
+
+      <div class="nav-end">
+        <nav aria-label="Primary navigation" data-i18n-aria="primaryNav">
+          <ul class="nav-links">
+            <li><a href="#about" class="nav-link"><span class="nav-index">01</span><span data-i18n="navAbout">אודות</span></a></li>
+            <li><a href="#experience" class="nav-link"><span class="nav-index">02</span><span data-i18n="navExperience">ניסיון</span></a></li>
+            <li><a href="#offline" class="nav-link"><span class="nav-index">03</span><span data-i18n="navOffline">מחוץ לעבודה</span></a></li>
+            <li><a href="#contact" class="nav-link"><span class="nav-index">04</span><span data-i18n="navContact">יצירת קשר</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="lang-switcher" role="group" aria-label="Language selector" data-i18n-aria="langSwitcher" dir="ltr">
+          <button type="button" id="lang-btn-en" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" id="lang-btn-he" class="lang-btn is-active" data-lang="he" aria-pressed="true" lang="he">עברית</button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+          data-i18n-aria="toggleMenu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link"><span data-i18n="navAbout">אודות</span><span class="nav-index">01</span></a></li>
+        <li><a href="#experience" class="mobile-nav-link"><span data-i18n="navExperience">ניסיון</span><span class="nav-index">02</span></a></li>
+        <li><a href="#offline" class="mobile-nav-link"><span data-i18n="navOffline">מחוץ לעבודה</span><span class="nav-index">03</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span data-i18n="navContact">יצירת קשר</span><span class="nav-index">04</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction" data-i18n-aria="heroSection">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">כפר סבא ותל אביב · ישראל</p>
+          <h1 class="hero-title" data-i18n="heroTitle">עידו דיאמנט</h1>
+          <p class="hero-lead" data-i18n-html="heroLead"><strong>Senior SRE ב&#8209;Google</strong>, שומר ש&#8209;<strong>Waze</strong> תרוץ חלק ובאמינות עבור מיליוני נהגים ברחבי העולם — כולל החברים והמשפחה שלי.</strong>, helping keep
+            <strong>Waze</strong> up and running for millions of drivers worldwide —
+            including my own friends and family.
+          </p>
+          <p class="hero-sub" data-i18n="heroSub">יותר מעשרים שנה בעולמות הטכנולוגיה — מחקירות עבירות מחשב במצ״ח והקמת סטארטאפ, דרך הובלת צוותי פיתוח ו‑DevOps, ועד תפעול מערכות פרודקשן גלובליות בסקייל ענק. מחוץ לעבודה אני בונה פרויקטים עם ESP32, נגרות ובית חכם, מטפס בולדרינג ומתחרה בירי מעשי (IPSC).</p>
+
+          <div class="hero-actions">
+            <a href="#contact" id="hero-contact-cta" class="btn btn-primary">
+              <span data-i18n="heroContactCta">ליצירת קשר</span>
+              <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/idodiamant"
+              id="hero-linkedin-cta"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="heroLinkedinCta">LinkedIn</span>
+              <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-meta" aria-label="Quick overview" data-i18n-aria="heroMeta">
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaCurrentLabel">כיום</span>
+              <span class="meta-value" data-i18n="metaCurrentValue">Senior SRE · Google (Waze)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaTenureLabel">ותק</span>
+              <span class="meta-value" data-i18n="metaTenureValue">8 שנים ב‑Google‏ · ‎20+‏ שנות ניסיון</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label" data-i18n="metaHomeLabel">מגורים</span>
+              <span class="meta-value" data-i18n="metaHomeValue">כפר סבא, ישראל</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <figure class="portrait-card" style="margin: 0;">
+            <img
+              src="/assets/ido-diamant.jpg"
+              alt="פורטרט של עידו דיאמנט בטבע"
+              data-i18n-alt="portrait"
+              class="portrait-img"
+              width="800"
+              height="956"
+              fetchpriority="high"
+            />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <figcaption class="portrait-caption">
+              <div>
+                <div class="portrait-role" data-i18n="portraitRole">Senior Site Reliability Engineer</div>
+                <div class="portrait-org" data-i18n="portraitOrg">Google‏ · צוות Waze SRE</div>
+              </div>
+              <span class="portrait-coords" dir="ltr">32.18°N 34.91°E</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container section-layout">
+        <aside class="section-aside reveal">
+          <p class="section-kicker" data-i18n="aboutKicker">01 / אודות</p>
+          <h2 class="section-heading" id="about-heading" data-i18n="aboutHeading">קצת עליי</h2>
+          <p class="section-note" data-i18n="aboutNote">אמינות בסקייל גלובלי, עם סקרנות ואהבה לבנייה בידיים.</p>
+        </aside>
+
+        <div class="reveal">
+          <div class="prose-stack">
+            <p class="prose-lead" data-i18n="aboutLead">מה שאני הכי אוהב בעבודה שלי זה להיות אחראי על מערכת גלובלית שאנשים אמיתיים תלויים בה כל יום — לא ברמת הרעיון, אלא ממש על הטלפונים של החברים והמשפחה שלי.</p>
+            <p class="prose-body" data-i18n="aboutBody1">כחלק מצוות ה‑SRE של Waze ב‑Google תל אביב, התפקיד שלי הוא לדאוג שהמערכת תישאר מהירה, יציבה ואמינה תחת עומסים אמיתיים. זה סוג ההנדסה שבו יום עבודה מוצלח נראה פשוט ומובן מאליו לכל מי שנמצא על הכביש.</p>
+            <p class="prose-body" data-i18n="aboutBody2">הדרך שלי לכאן עברה בהרבה תחנות. התחלתי כחוקר עבירות מחשב במשטרה הצבאית החוקרת (מצ״ח), המשכתי לפיתוח תוכנה ומחקר ב‑Gteko וב‑Microsoft, הקמתי מאפס פלטפורמה לאספנים כמייסד ו‑CTO של Collcs, וניהלתי במשך כמעט עשור צוותי פיתוח ו‑DevOps ב‑Conduit/Como וב‑ironSource — עד שהצטרפתי ל‑Google לפני שמונה שנים.</p>
+          </div>
+
+          <div class="facts-strip" aria-label="Career and personal highlights" data-i18n-aria="factsStrip">
+            <div class="fact-cell">
+              <div class="fact-number" data-i18n="fact1Num">‎20+‏ שנים</div>
+              <div class="fact-label" data-i18n="fact1Label">פיתוח, DevOps ו‑SRE</div>
+            </div>
+            <div class="fact-cell">
+              <div class="fact-number" data-i18n="fact2Num">8 שנים</div>
+              <div class="fact-label" data-i18n="fact2Label">Google‏ · מ‑SysOps ל‑Senior SRE</div>
+            </div>
+            <div class="fact-cell">
+              <div class="fact-number" data-i18n="fact3Num">3 ילדים</div>
+              <div class="fact-label" data-i18n="fact3Label">נשוי, גר בכפר סבא</div>
+            </div>
+            <div class="fact-cell">
+              <div class="fact-number" data-i18n="fact4Num">אוהב לבנות</div>
+              <div class="fact-label" data-i18n="fact4Label">ESP32, בית חכם ונגרות</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Experience -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container section-layout">
+        <aside class="section-aside reveal">
+          <p class="section-kicker" data-i18n="expKicker">02 / ניסיון</p>
+          <h2 class="section-heading" id="experience-heading" data-i18n="expHeading">מה אני עושה ואיפה הייתי</h2>
+          <p class="section-note" data-i18n="expNote">שני עשורים בין אמינות מערכות בפרודקשן, הובלת DevOps, יזמות וחקירות מחשב.</p>
+        </aside>
+
+        <div class="reveal">
+          <div class="timeline-controls">
+            <div class="filter-group" role="tablist" aria-label="Filter career timeline" data-i18n-aria="filterTimeline">
+              <button type="button" id="filter-all" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">הכול</button>
+              <button type="button" id="filter-sre" class="filter-btn" data-filter="sre" role="tab" aria-selected="false" data-i18n="filterSre">SRE ו‑DevOps</button>
+              <button type="button" id="filter-eng" class="filter-btn" data-filter="eng" role="tab" aria-selected="false" data-i18n="filterEng">פיתוח ויזמות</button>
+              <button type="button" id="filter-early" class="filter-btn" data-filter="early" role="tab" aria-selected="false" data-i18n="filterEarly">תחילת הדרך</button>
+            </div>
+            <span class="timeline-span" id="timeline-count">2003 — היום · 6 תחנות</span>
+          </div>
+
+          <div class="timeline" id="experience-timeline">
+            <!-- Google / Waze -->
+            <article class="timeline-entry is-current" data-category="sre">
+              <div class="entry-time">
+                <span class="entry-dates" data-i18n="expGoogleDates">ינואר 2019 — היום</span>
+                <span class="entry-duration" data-i18n="expGoogleDuration">8 שנים</span>
+                <span class="entry-location" data-i18n="expGoogleLocation">תל אביב-יפו</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-header">
+                  <h3 class="entry-company" data-i18n="expGoogleCompany" dir="ltr">Google · Waze</h3>
+                </div>
+                <p class="entry-summary" data-i18n="expGoogleSummary">חבר בצוות ה‑SRE של Waze, דואג שפלטפורמת הניווט תישאר יציבה, מהירה וזמינה לנהגים בכל העולם — וגם לחברים ולמשפחה שלי. התחלתי ב‑Systems Operations והתקדמתי דרך SRE לתפקיד Senior SRE.</p>
+                <ol class="role-ladder" aria-label="Roles at Google" data-i18n-aria="googleRoles">
+                  <li class="role-step is-latest">
+                    <span class="role-step-title" data-i18n="expGoogleRole1">Senior Site Reliability Engineer</span>
+                    <span class="role-step-period" data-i18n="expGooglePeriod1">מאי 2026 — היום</span>
+                  </li>
+                  <li class="role-step">
+                    <span class="role-step-title" data-i18n="expGoogleRole2">Site Reliability Engineer</span>
+                    <span class="role-step-period" data-i18n="expGooglePeriod2">נובמבר 2021 — מאי 2026</span>
+                  </li>
+                  <li class="role-step">
+                    <span class="role-step-title" data-i18n="expGoogleRole3">Systems Operations Engineer</span>
+                    <span class="role-step-period" data-i18n="expGooglePeriod3">ינואר 2019 — נובמבר 2021</span>
+                  </li>
+                </ol>
+              </div>
+            </article>
+
+            <!-- ironSource -->
+            <article class="timeline-entry" data-category="sre">
+              <div class="entry-time">
+                <span class="entry-dates" data-i18n="expIronDates">יוני 2015 — ינואר 2019</span>
+                <span class="entry-duration" data-i18n="expIronDuration">3 שנים ו‑8 חודשים</span>
+                <span class="entry-location" data-i18n="expIronLocation">תל אביב</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-header">
+                  <h3 class="entry-company" dir="ltr">ironSource</h3>
+                  <span class="entry-role-single" data-i18n="expIronRole">ראש צוות DevOps</span>
+                </div>
+                <p class="entry-summary" data-i18n="expIronSummary">הובלתי את צוות ה‑DevOps בתקופה של צמיחה מואצת, באחריות על תשתיות פרודקשן, אוטומציה, קצב פריסות ויציבות תפעולית של שירותים בעומסים גבוהים.</p>
+              </div>
+            </article>
+
+            <!-- Conduit -> Como -->
+            <article class="timeline-entry" data-category="sre eng">
+              <div class="entry-time">
+                <span class="entry-dates" data-i18n="expConduitDates">אוקטובר 2010 — מאי 2015</span>
+                <span class="entry-duration" data-i18n="expConduitDuration">4 שנים ו‑8 חודשים</span>
+                <span class="entry-location" data-i18n="expConduitLocation">נס ציונה</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-header">
+                  <h3 class="entry-company" dir="ltr">Conduit → Como®</h3>
+                </div>
+                <p class="entry-summary" data-i18n="expConduitSummary">כמעט חמש שנים ב‑Conduit ולאחר המיתוג מחדש כ‑Como. התחלתי כראש צוות פיתוח, ובהמשך עברתי לתפקיד DevOps כדי לחבר בין הפיתוח לבין מערכות הפרודקשן.</p>
+                <ol class="role-ladder" aria-label="Roles at Conduit and Como" data-i18n-aria="conduitRoles">
+                  <li class="role-step">
+                    <span class="role-step-title" data-i18n="expConduitRole1">מהנדס DevOps</span>
+                    <span class="role-step-period" data-i18n="expConduitPeriod1">יוני 2013 — מאי 2015</span>
+                  </li>
+                  <li class="role-step">
+                    <span class="role-step-title" data-i18n="expConduitRole2">ראש צוות פיתוח</span>
+                    <span class="role-step-period" data-i18n="expConduitPeriod2">אוקטובר 2010 — מאי 2013</span>
+                  </li>
+                </ol>
+              </div>
+            </article>
+
+            <!-- Collcs Ltd. -->
+            <article class="timeline-entry" data-category="eng">
+              <div class="entry-time">
+                <span class="entry-dates" data-i18n="expCollcsDates">ינואר 2010 — נובמבר 2010</span>
+                <span class="entry-duration" data-i18n="expCollcsDuration">11 חודשים</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-header">
+                  <h3 class="entry-company" dir="ltr">Collcs Ltd.</h3>
+                  <span class="entry-role-single" data-i18n="expCollcsRole">מייסד ו‑CTO</span>
+                </div>
+                <p class="entry-summary" data-i18n="expCollcsSummary">הקמתי ותכננתי פלטפורמת ווב לאספנים — לניהול אוספים, הצגה, החלפה ושיתוף בתוך קהילה ייעודית.</p>
+              </div>
+            </article>
+
+            <!-- Microsoft (formerly Gteko) -->
+            <article class="timeline-entry" data-category="eng early">
+              <div class="entry-time">
+                <span class="entry-dates" data-i18n="expMsDates">אוקטובר 2006 — אפריל 2009</span>
+                <span class="entry-duration" data-i18n="expMsDuration">שנתיים ו‑7 חודשים</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-header">
+                  <h3 class="entry-company" data-i18n="expMsCompany">Microsoft (לשעבר Gteko)</h3>
+                </div>
+                <p class="entry-summary" data-i18n="expMsSummary">הצטרפתי ל‑Gteko לקראת הרכישה על ידי Microsoft, ועבדתי על פני כמה תחומים — מפיתוח תוכנה וניהול פרויקטים ועד חקר תקלות לעומק.</p>
+                <ol class="role-ladder" aria-label="Roles at Microsoft and Gteko" data-i18n-aria="msRoles">
+                  <li class="role-step">
+                    <span class="role-step-title" data-i18n="expMsRole1">מהנדס תוכנה וחוקר תקלות ופתרונות</span>
+                    <span class="role-step-period" data-i18n="expMsPeriod1">אוקטובר 2006 — אפריל 2009</span>
+                  </li>
+                  <li class="role-step">
+                    <span class="role-step-title" data-i18n="expMsRole2">מנהל פרויקטים‏ · Gteko</span>
+                    <span class="role-step-period" data-i18n="expMsPeriod2">2006 — 2009</span>
+                  </li>
+                </ol>
+              </div>
+            </article>
+
+            <!-- IDF -->
+            <article class="timeline-entry" data-category="early">
+              <div class="entry-time">
+                <span class="entry-dates" data-i18n="expIdfDates">אוקטובר 2003 — אוגוסט 2006</span>
+                <span class="entry-duration" data-i18n="expIdfDuration">שנתיים ו‑11 חודשים</span>
+                <span class="entry-location" data-i18n="expIdfLocation">צה״ל</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-header">
+                  <h3 class="entry-company" data-i18n="expIdfCompany">המשטרה הצבאית החוקרת (מצ״ח)</h3>
+                  <span class="entry-role-single" data-i18n="expIdfRole">חוקר עבירות מחשב ומפקד קורס</span>
+                </div>
+                <p class="entry-summary" data-i18n="expIdfSummary">שירתי כחוקר עבירות מחשב במשטרה הצבאית החוקרת (מצ״ח), עסקתי בחקירות מחשב ופורנזיקה דיגיטלית, ופיקדתי במספר מחזורים על קורס החוקרים של המפלג.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Offline & Outside of Work -->
+    <section class="section" id="offline" aria-labelledby="offline-heading">
+      <div class="container section-layout">
+        <aside class="section-aside reveal">
+          <p class="section-kicker" data-i18n="offlineKicker">03 / מחוץ לעבודה</p>
+          <h2 class="section-heading" id="offline-heading" data-i18n="offlineHeading">מחוץ לעבודה</h2>
+          <p class="section-note" data-i18n="offlineNote">לעבוד עם הידיים, לחדד פוקוס ולבלות זמן עם המשפחה.</p>
+        </aside>
+
+        <div class="reveal">
+          <div class="interests-grid">
+            <article class="interest-card">
+              <div class="interest-head">
+                <span class="interest-tag" data-i18n="interest1Tag">חומרה ואוטומציה</span>
+                <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="2" x2="9" y2="6"></line>
+                  <line x1="15" y1="2" x2="15" y2="6"></line>
+                  <line x1="9" y1="18" x2="9" y2="22"></line>
+                  <line x1="15" y1="18" x2="15" y2="22"></line>
+                  <line x1="2" y1="9" x2="6" y2="9"></line>
+                  <line x1="2" y1="15" x2="6" y2="15"></line>
+                  <line x1="18" y1="9" x2="22" y2="9"></line>
+                  <line x1="18" y1="15" x2="22" y2="15"></line>
+                </svg>
+              </div>
+              <h3 class="interest-title" data-i18n="interest1Title">ESP32, DIY ובית חכם</h3>
+              <p class="interest-desc" data-i18n="interest1Desc">אוהב פרויקטים שמחברים בין קוד לעולם האמיתי — חיישנים ובקרים שאני בונה בעצמי על ESP32 ולוחות דומים, יחד עם תכנון ותחזוקה של הבית החכם שלנו.</p>
+              <div class="interest-spec" data-i18n="interest1Spec">ESP32‏ · חיישנים · בית חכם</div>
+            </article>
+
+            <article class="interest-card interest-card--warm">
+              <div class="interest-head">
+                <span class="interest-tag" data-i18n="interest2Tag">נגרות וסדנה</span>
+                <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3 class="interest-title" data-i18n="interest2Title">נגרות ועבודת ידיים</h3>
+              <p class="interest-desc" data-i18n="interest2Desc">להתנתק קצת מהמסכים ולעבוד עם עץ אמיתי וכלים. אין על התחושה של לתכנן משהו מאפס ולסיים את הסופ״ש עם פריט אמיתי שבנית בידיים.</p>
+              <div class="interest-spec" data-i18n="interest2Spec">נגרות · DIY לבית · עבודת ידיים</div>
+            </article>
+
+            <article class="interest-card">
+              <div class="interest-head">
+                <span class="interest-tag" data-i18n="interest3Tag">ספורט תחרותי</span>
+                <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1.5"></circle>
+                  <line x1="12" y1="2" x2="12" y2="5"></line>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="2" y1="12" x2="5" y2="12"></line>
+                  <line x1="19" y1="12" x2="22" y2="12"></line>
+                </svg>
+              </div>
+              <h3 class="interest-title" data-i18n="interest3Title">ירי מעשי (IPSC)</h3>
+              <p class="interest-desc" data-i18n="interest3Desc">מתחרה בירי מעשי (IPSC) עם CZ Shadow 2 (9 מ״מ). שילוב ממכר של תכנון מסלול, דיוק, תנועה ושמירה על קור רוח מול השעון.</p>
+              <div class="interest-spec" data-i18n="interest3Spec">תחרויות IPSC‏ · ‏CZ Shadow 2‏ · ‏9 מ״מ</div>
+            </article>
+
+            <article class="interest-card">
+              <div class="interest-head">
+                <span class="interest-tag" data-i18n="interest4Tag">תנועה וריכוז</span>
+                <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 20L10.5 7.5L14.5 14L17 10L21 20H4Z"></path>
+                </svg>
+              </div>
+              <h3 class="interest-title" data-i18n="interest4Title">בולדרינג</h3>
+              <p class="interest-desc" data-i18n="interest4Desc">נכנסתי לבולדרינג בשנה האחרונה ומיד התמכרתי. כל מסלול מרגיש כמו דיבאגינג פיזי — לנסות רצפים שונים, לשחק עם שיווי המשקל ולדייק עד שזה יושב.</p>
+              <div class="interest-spec" data-i18n="interest4Spec">בולדרינג · פתרון בעיות על הקיר</div>
+            </article>
+          </div>
+
+          <p class="home-note" data-i18n-html="homeNote"><strong>בבית:</strong> נשוי ואבא גאה לשלושה, גר ב<strong>כפר סבא</strong> — ושם גם מוצאים את מקומם בסוף רוב חיישני הבית החכם ופרויקטי הנגרות.</strong> Married and proud father of three, living in
+            <strong>Kfar Saba, Israel</strong> — where most of those smart-home sensors and
+            woodworking builds actually end up.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container section-layout">
+        <aside class="section-aside reveal">
+          <p class="section-kicker" data-i18n="contactKicker">04 / יצירת קשר</p>
+          <h2 class="section-heading" id="contact-heading" data-i18n="contactHeading">דברו איתי</h2>
+          <p class="section-note" data-i18n="contactNote">ישיר ופשוט, בלי טפסי יצירת קשר שנעלמים בחלל.</p>
+        </aside>
+
+        <div class="reveal">
+          <h3 class="contact-lead" data-i18n="contactLead">תמיד שמח להכיר ולדבר.</h3>
+          <p class="contact-copy" data-i18n="contactCopy">רוצים לדבר על אמינות מערכות בסקייל גדול, להחליף רעיונות על ESP32 ובית חכם, לשתף טיפים בנגרות, לדבר על IPSC או בולדרינג, או סתם להגיד שלום? דברו איתי.</p>
+
+          <div class="contact-grid">
+            <div class="contact-channel">
+              <div>
+                <div class="channel-label" data-i18n="channelEmailLabel">מייל</div>
+                <div class="channel-value" dir="ltr">ido@idodiamant.com</div>
+              </div>
+              <div class="channel-actions">
+                <a href="mailto:ido@idodiamant.com" id="contact-email-link" class="chip-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M22 6l-10 7L2 6"></path>
+                  </svg>
+                  <span data-i18n="channelSendEmail">שליחת מייל</span>
+                </a>
+                <button type="button" id="copy-email-btn" class="chip-action" data-email="ido@idodiamant.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copy-email-label" data-i18n="channelCopyEmail">העתקת כתובת</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-channel">
+              <div>
+                <div class="channel-label" data-i18n="channelLinkedinLabel">LinkedIn</div>
+                <div class="channel-value" dir="ltr">linkedin.com/in/idodiamant</div>
+              </div>
+              <div class="channel-actions">
+                <a
+                  href="https://www.linkedin.com/in/idodiamant"
+                  id="contact-linkedin-link"
+                  class="chip-action"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                  <span data-i18n="channelViewProfile">לפרופיל</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="footer-year">2026</span> <span data-i18n="footerCredit">עידו דיאמנט · כפר סבא, ישראל</span></span>
+      <span class="footer-domains" dir="ltr">idodiamant.com · idodiamant.me</span>
+    </div>
+  </footer>
+
+  <script src="/translations.js" defer></script>
+  <script src="/script.js" defer></script>
+</body>
+</html>

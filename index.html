@@ -11,17 +11,21 @@
   <meta name="author" content="Ido Diamant" />
   <meta name="theme-color" content="#0b0d0f" />
   <link rel="canonical" href="https://idodiamant.com/" />
+  <link rel="alternate" hreflang="en" href="https://idodiamant.com/" />
+  <link rel="alternate" hreflang="he" href="https://idodiamant.com/he/" />
+  <link rel="alternate" hreflang="x-default" href="https://idodiamant.com/" />
 
   <!-- Icons -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
 
   <!-- Open Graph / WhatsApp / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ido Diamant" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="he_IL" />
   <meta property="og:url" content="https://idodiamant.com/" />
   <meta property="og:title" content="Ido Diamant — Senior SRE at Google (Waze)" />
   <meta
@@ -51,14 +55,17 @@
     content="Ido Diamant — Senior Site Reliability Engineer at Google (Waze), Kfar Saba &amp; Tel Aviv, Israel"
   />
 
-  <!-- Apply saved or URL-requested language direction before paint -->
+  <!-- Apply path, URL, or saved language direction before paint -->
   <script>
     (function () {
       try {
+        var path = window.location.pathname || '/';
         var params = new URLSearchParams(window.location.search);
         var urlLang = params.get('lang');
         var saved = localStorage.getItem('idodiamant-lang');
-        var lang = urlLang === 'he' || urlLang === 'en' ? urlLang : (saved === 'he' ? 'he' : 'en');
+        var lang = /^\/he(\/|$)/.test(path)
+          ? 'he'
+          : (urlLang === 'he' || urlLang === 'en' ? urlLang : (saved === 'he' ? 'he' : 'en'));
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
       } catch (e) {}
@@ -72,7 +79,7 @@
     href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to content</a>
@@ -189,7 +196,7 @@
         <div class="hero-portrait-wrap">
           <figure class="portrait-card" style="margin: 0;">
             <img
-              src="assets/ido-diamant.jpg"
+              src="/assets/ido-diamant.jpg"
               alt="Portrait of Ido Diamant outdoors"
               data-i18n-alt="portrait"
               class="portrait-img"
@@ -616,7 +623,7 @@
     </div>
   </footer>
 
-  <script src="translations.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="/translations.js" defer></script>
+  <script src="/script.js" defer></script>
 </body>
 </html>
