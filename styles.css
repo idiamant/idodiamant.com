@@ -130,7 +130,7 @@ button {
 /* Skip Link */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   z-index: 200;
   padding: 0.75rem 1.25rem;
@@ -140,7 +140,7 @@ button {
 }
 
 .skip-link:focus {
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: 1rem;
   border-radius: var(--radius-sm);
 }
@@ -173,7 +173,13 @@ button {
   align-items: center;
   justify-content: space-between;
   height: 68px;
-  gap: 1.5rem;
+  gap: 1rem;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .brand {
@@ -230,8 +236,7 @@ button {
 .nav-link.is-active::after {
   content: '';
   position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
+  inset-inline: 0.85rem;
   bottom: 0.15rem;
   height: 1.5px;
   background-color: var(--accent);
@@ -242,6 +247,40 @@ button {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-muted);
+}
+
+/* Language Switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+}
+
+.lang-btn {
+  padding: 0.3rem 0.62rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-secondary);
+  border-radius: 6px;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink-primary);
+}
+
+.lang-btn.is-active {
+  background-color: var(--bg-surface-hover);
+  color: var(--accent-bright);
+  box-shadow: var(--highlight-top);
 }
 
 .nav-toggle {
@@ -621,17 +660,18 @@ button {
 }
 
 .fact-cell {
-  padding: 1.35rem 1.1rem 1.35rem 0;
-  border-right: 1px solid var(--border-subtle);
+  padding-block: 1.35rem;
+  padding-inline: 0 1.1rem;
+  border-inline-end: 1px solid var(--border-subtle);
 }
 
 .fact-cell:not(:first-child) {
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
 }
 
 .fact-cell:last-child {
-  border-right: none;
-  padding-right: 0;
+  border-inline-end: none;
+  padding-inline-end: 0;
 }
 
 .fact-number {
@@ -798,8 +838,9 @@ button {
 .role-ladder {
   list-style: none;
   margin: 0.95rem 0 0;
-  padding: 0 0 0 1rem;
-  border-left: 1px solid var(--border-medium);
+  padding-block: 0;
+  padding-inline: 1rem 0;
+  border-inline-start: 1px solid var(--border-medium);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -817,7 +858,7 @@ button {
 .role-step::before {
   content: '';
   position: absolute;
-  left: -1.24rem;
+  inset-inline-start: -1.24rem;
   top: 0.55rem;
   width: 6px;
   height: 6px;
@@ -931,9 +972,12 @@ button {
 .home-note {
   margin-top: 1.5rem;
   padding: 1.15rem 1.4rem;
-  border-left: 2px solid var(--accent);
+  border-inline-start: 2px solid var(--accent);
   background: rgba(255, 255, 255, 0.02);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
   font-size: 0.94rem;
   color: var(--ink-secondary);
 }
@@ -1129,11 +1173,11 @@ button {
   }
 
   .fact-cell:nth-child(2) {
-    border-right: none;
+    border-inline-end: none;
   }
 
   .fact-cell:nth-child(3) {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 
   .fact-cell:nth-child(3),
@@ -1196,11 +1240,91 @@ button {
   .fact-cell,
   .fact-cell:not(:first-child) {
     padding: 1.05rem 0;
-    border-right: none;
+    border-inline-end: none;
     border-top: 1px solid var(--border-subtle);
   }
 
   .fact-cell:first-child {
     border-top: none;
   }
+}
+
+/* ==========================================================================
+   RTL & Hebrew Support
+   ========================================================================== */
+html[dir='rtl'] {
+  --font-display: 'Heebo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Heebo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Heebo', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html[dir='rtl'] body::before {
+  background:
+    radial-gradient(ellipse 68% 45% at 22% 4%, rgba(87, 197, 149, 0.085), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 88% 18%, rgba(212, 166, 106, 0.035), transparent 60%),
+    linear-gradient(180deg, #0d1013 0%, #0b0d0f 38%, #090b0d 100%);
+}
+
+/* Hebrew script has no uppercase and reads best with neutral tracking */
+html[dir='rtl'] .brand,
+html[dir='rtl'] .hero-eyebrow,
+html[dir='rtl'] .hero-title,
+html[dir='rtl'] .hero-lead,
+html[dir='rtl'] .meta-label,
+html[dir='rtl'] .section-kicker,
+html[dir='rtl'] .section-heading,
+html[dir='rtl'] .prose-lead,
+html[dir='rtl'] .fact-number,
+html[dir='rtl'] .entry-company,
+html[dir='rtl'] .interest-tag,
+html[dir='rtl'] .interest-title,
+html[dir='rtl'] .contact-lead,
+html[dir='rtl'] .channel-label,
+html[dir='rtl'] .btn {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[dir='rtl'] .hero-eyebrow,
+html[dir='rtl'] .section-kicker,
+html[dir='rtl'] .meta-label,
+html[dir='rtl'] .interest-tag,
+html[dir='rtl'] .channel-label,
+html[dir='rtl'] .entry-dates,
+html[dir='rtl'] .entry-duration,
+html[dir='rtl'] .role-step-period,
+html[dir='rtl'] .timeline-span,
+html[dir='rtl'] .interest-spec,
+html[dir='rtl'] .portrait-org {
+  font-family: var(--font-body);
+}
+
+html[dir='rtl'] .hero-title {
+  line-height: 1.12;
+}
+
+html[dir='rtl'] .hero-lead,
+html[dir='rtl'] .prose-lead {
+  line-height: 1.55;
+}
+
+/* Keep LTR technical strings right-aligned inside RTL cards */
+html[dir='rtl'] .channel-value[dir='ltr'],
+html[dir='rtl'] .entry-company[dir='ltr'] {
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+/* Mirror directional arrows in RTL */
+html[dir='rtl'] .icon-directional,
+html[dir='rtl'] .icon-external {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .btn-primary:hover .icon-directional {
+  transform: translateX(-2px) scaleX(-1);
+}
+
+html[dir='rtl'] .btn-secondary:hover .icon-external {
+  transform: translate(-2px, -2px) scaleX(-1);
 }

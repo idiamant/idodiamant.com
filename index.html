@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -51,74 +51,96 @@
     content="Ido Diamant — Senior Site Reliability Engineer at Google (Waze), Kfar Saba &amp; Tel Aviv, Israel"
   />
 
+  <!-- Apply saved or URL-requested language direction before paint -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var saved = localStorage.getItem('idodiamant-lang');
+        var lang = urlLang === 'he' || urlLang === 'en' ? urlLang : (saved === 'he' ? 'he' : 'en');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to content</a>
 
   <!-- Sticky Navigation -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Ido Diamant home">
-        <span>Ido Diamant</span>
-        <span class="brand-domain">idodiamant.com</span>
+      <a href="#top" class="brand" aria-label="Ido Diamant home" data-i18n-aria="brandHome">
+        <span data-i18n="brandName">Ido Diamant</span>
+        <span class="brand-domain" dir="ltr">idodiamant.com</span>
       </a>
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="#about" class="nav-link"><span class="nav-index">01</span>About</a></li>
-          <li><a href="#experience" class="nav-link"><span class="nav-index">02</span>Experience</a></li>
-          <li><a href="#offline" class="nav-link"><span class="nav-index">03</span>Offline</a></li>
-          <li><a href="#contact" class="nav-link"><span class="nav-index">04</span>Contact</a></li>
-        </ul>
-      </nav>
+      <div class="nav-end">
+        <nav aria-label="Primary navigation" data-i18n-aria="primaryNav">
+          <ul class="nav-links">
+            <li><a href="#about" class="nav-link"><span class="nav-index">01</span><span data-i18n="navAbout">About</span></a></li>
+            <li><a href="#experience" class="nav-link"><span class="nav-index">02</span><span data-i18n="navExperience">Experience</span></a></li>
+            <li><a href="#offline" class="nav-link"><span class="nav-index">03</span><span data-i18n="navOffline">Offline</span></a></li>
+            <li><a href="#contact" class="nav-link"><span class="nav-index">04</span><span data-i18n="navContact">Contact</span></a></li>
+          </ul>
+        </nav>
 
-      <button
-        type="button"
-        id="mobile-nav-toggle"
-        class="nav-toggle"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-        aria-label="Toggle navigation menu"
-      >
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
+        <div class="lang-switcher" role="group" aria-label="Language selector" data-i18n-aria="langSwitcher" dir="ltr">
+          <button type="button" id="lang-btn-en" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-btn-he" class="lang-btn" data-lang="he" aria-pressed="false" lang="he">עברית</button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+          data-i18n-aria="toggleMenu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
       <ul class="mobile-nav-list">
-        <li><a href="#about" class="mobile-nav-link"><span>About</span><span class="nav-index">01</span></a></li>
-        <li><a href="#experience" class="mobile-nav-link"><span>Experience</span><span class="nav-index">02</span></a></li>
-        <li><a href="#offline" class="mobile-nav-link"><span>Offline</span><span class="nav-index">03</span></a></li>
-        <li><a href="#contact" class="mobile-nav-link"><span>Contact</span><span class="nav-index">04</span></a></li>
+        <li><a href="#about" class="mobile-nav-link"><span data-i18n="navAbout">About</span><span class="nav-index">01</span></a></li>
+        <li><a href="#experience" class="mobile-nav-link"><span data-i18n="navExperience">Experience</span><span class="nav-index">02</span></a></li>
+        <li><a href="#offline" class="mobile-nav-link"><span data-i18n="navOffline">Offline</span><span class="nav-index">03</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span data-i18n="navContact">Contact</span><span class="nav-index">04</span></a></li>
       </ul>
     </div>
   </header>
 
   <main id="main-content">
     <!-- Hero -->
-    <section class="hero" aria-label="Introduction">
+    <section class="hero" aria-label="Introduction" data-i18n-aria="heroSection">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-eyebrow">Kfar Saba &amp; Tel Aviv · Israel</p>
-          <h1 class="hero-title">Ido Diamant</h1>
-          <p class="hero-lead">
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">Kfar Saba &amp; Tel Aviv · Israel</p>
+          <h1 class="hero-title" data-i18n="heroTitle">Ido Diamant</h1>
+          <p class="hero-lead" data-i18n-html="heroLead">
             <strong>Senior Site Reliability Engineer at Google</strong>, helping keep
             <strong>Waze</strong> up and running for millions of drivers worldwide —
             including my own friends and family.
           </p>
-          <p class="hero-sub">
+          <p class="hero-sub" data-i18n="heroSub">
             Over two decades in tech — from computer crime forensics in the IDF and founding a
             startup, to leading software and DevOps teams, to operating global production
             systems at scale. Off the clock, I build things with ESP32s, wood, and smart-home
@@ -127,8 +149,8 @@
 
           <div class="hero-actions">
             <a href="#contact" id="hero-contact-cta" class="btn btn-primary">
-              <span>Get in touch</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span data-i18n="heroContactCta">Get in touch</span>
+              <svg class="icon-directional" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
@@ -140,26 +162,26 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>LinkedIn</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span data-i18n="heroLinkedinCta">LinkedIn</span>
+              <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </a>
           </div>
 
-          <div class="hero-meta" aria-label="Quick overview">
+          <div class="hero-meta" aria-label="Quick overview" data-i18n-aria="heroMeta">
             <div class="meta-item">
-              <span class="meta-label">Current</span>
-              <span class="meta-value">Senior SRE · Google (Waze)</span>
+              <span class="meta-label" data-i18n="metaCurrentLabel">Current</span>
+              <span class="meta-value" data-i18n="metaCurrentValue">Senior SRE · Google (Waze)</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">Tenure</span>
-              <span class="meta-value">8 yrs at Google · 20+ yrs in tech</span>
+              <span class="meta-label" data-i18n="metaTenureLabel">Tenure</span>
+              <span class="meta-value" data-i18n="metaTenureValue">8 yrs at Google · 20+ yrs in tech</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">Home</span>
-              <span class="meta-value">Kfar Saba, Israel</span>
+              <span class="meta-label" data-i18n="metaHomeLabel">Home</span>
+              <span class="meta-value" data-i18n="metaHomeValue">Kfar Saba, Israel</span>
             </div>
           </div>
         </div>
@@ -169,6 +191,7 @@
             <img
               src="assets/ido-diamant.jpg"
               alt="Portrait of Ido Diamant outdoors"
+              data-i18n-alt="portrait"
               class="portrait-img"
               width="800"
               height="956"
@@ -177,10 +200,10 @@
             <div class="portrait-vignette" aria-hidden="true"></div>
             <figcaption class="portrait-caption">
               <div>
-                <div class="portrait-role">Senior Site Reliability Engineer</div>
-                <div class="portrait-org">Google · Waze SRE Team</div>
+                <div class="portrait-role" data-i18n="portraitRole">Senior Site Reliability Engineer</div>
+                <div class="portrait-org" data-i18n="portraitOrg">Google · Waze SRE Team</div>
               </div>
-              <span class="portrait-coords">32.18°N 34.91°E</span>
+              <span class="portrait-coords" dir="ltr">32.18°N 34.91°E</span>
             </figcaption>
           </figure>
         </div>
@@ -191,25 +214,25 @@
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container section-layout">
         <aside class="section-aside reveal">
-          <p class="section-kicker">01 / About</p>
-          <h2 class="section-heading" id="about-heading">Who I am</h2>
-          <p class="section-note">Reliability at global scale, grounded in hands-on curiosity.</p>
+          <p class="section-kicker" data-i18n="aboutKicker">01 / About</p>
+          <h2 class="section-heading" id="about-heading" data-i18n="aboutHeading">Who I am</h2>
+          <p class="section-note" data-i18n="aboutNote">Reliability at global scale, grounded in hands-on curiosity.</p>
         </aside>
 
         <div class="reveal">
           <div class="prose-stack">
-            <p class="prose-lead">
+            <p class="prose-lead" data-i18n="aboutLead">
               What I love most about my work is being accountable for a global system that real
               people depend on every single day — not in the abstract, but on the phones of my
               own friends and family.
             </p>
-            <p class="prose-body">
+            <p class="prose-body" data-i18n="aboutBody1">
               As part of the Waze Site Reliability Engineering team at Google in Tel Aviv, my
               focus is making sure the platform stays fast, resilient, and quietly dependable
               under real-world traffic. It’s the kind of engineering where good days look
               effortless to everyone on the road.
             </p>
-            <p class="prose-body">
+            <p class="prose-body" data-i18n="aboutBody2">
               My path here has never been one-dimensional. I started out investigating digital
               evidence and leading forensics training in the IDF’s Computer Crime Investigation
               Division, moved into software engineering and research at Gteko and Microsoft,
@@ -219,22 +242,22 @@
             </p>
           </div>
 
-          <div class="facts-strip" aria-label="Career and personal highlights">
+          <div class="facts-strip" aria-label="Career and personal highlights" data-i18n-aria="factsStrip">
             <div class="fact-cell">
-              <div class="fact-number">20+ yrs</div>
-              <div class="fact-label">Engineering, DevOps &amp; SRE</div>
+              <div class="fact-number" data-i18n="fact1Num">20+ yrs</div>
+              <div class="fact-label" data-i18n="fact1Label">Engineering, DevOps &amp; SRE</div>
             </div>
             <div class="fact-cell">
-              <div class="fact-number">8 yrs</div>
-              <div class="fact-label">Google · SysOps to Senior SRE</div>
+              <div class="fact-number" data-i18n="fact2Num">8 yrs</div>
+              <div class="fact-label" data-i18n="fact2Label">Google · SysOps to Senior SRE</div>
             </div>
             <div class="fact-cell">
-              <div class="fact-number">3 kids</div>
-              <div class="fact-label">Married, living in Kfar Saba</div>
+              <div class="fact-number" data-i18n="fact3Num">3 kids</div>
+              <div class="fact-label" data-i18n="fact3Label">Married, living in Kfar Saba</div>
             </div>
             <div class="fact-cell">
-              <div class="fact-number">Builder</div>
-              <div class="fact-label">ESP32, smart home &amp; woodwork</div>
+              <div class="fact-number" data-i18n="fact4Num">Builder</div>
+              <div class="fact-label" data-i18n="fact4Label">ESP32, smart home &amp; woodwork</div>
             </div>
           </div>
         </div>
@@ -245,9 +268,9 @@
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container section-layout">
         <aside class="section-aside reveal">
-          <p class="section-kicker">02 / Experience</p>
-          <h2 class="section-heading" id="experience-heading">What I do &amp; what I did</h2>
-          <p class="section-note">
+          <p class="section-kicker" data-i18n="expKicker">02 / Experience</p>
+          <h2 class="section-heading" id="experience-heading" data-i18n="expHeading">What I do &amp; what I did</h2>
+          <p class="section-note" data-i18n="expNote">
             Two decades spanning production reliability, DevOps leadership, startup founding,
             and digital forensics.
           </p>
@@ -255,11 +278,11 @@
 
         <div class="reveal">
           <div class="timeline-controls">
-            <div class="filter-group" role="tablist" aria-label="Filter career timeline">
-              <button type="button" id="filter-all" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" id="filter-sre" class="filter-btn" data-filter="sre" role="tab" aria-selected="false">SRE &amp; DevOps</button>
-              <button type="button" id="filter-eng" class="filter-btn" data-filter="eng" role="tab" aria-selected="false">Engineering &amp; Founding</button>
-              <button type="button" id="filter-early" class="filter-btn" data-filter="early" role="tab" aria-selected="false">Early Career</button>
+            <div class="filter-group" role="tablist" aria-label="Filter career timeline" data-i18n-aria="filterTimeline">
+              <button type="button" id="filter-all" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All</button>
+              <button type="button" id="filter-sre" class="filter-btn" data-filter="sre" role="tab" aria-selected="false" data-i18n="filterSre">SRE &amp; DevOps</button>
+              <button type="button" id="filter-eng" class="filter-btn" data-filter="eng" role="tab" aria-selected="false" data-i18n="filterEng">Engineering &amp; Founding</button>
+              <button type="button" id="filter-early" class="filter-btn" data-filter="early" role="tab" aria-selected="false" data-i18n="filterEarly">Early Career</button>
             </div>
             <span class="timeline-span" id="timeline-count">2003 — Present · 6 chapters</span>
           </div>
@@ -268,32 +291,32 @@
             <!-- Google / Waze -->
             <article class="timeline-entry is-current" data-category="sre">
               <div class="entry-time">
-                <span class="entry-dates">Jan 2019 — Present</span>
-                <span class="entry-duration">8 yrs</span>
-                <span class="entry-location">Tel Aviv-Yafo</span>
+                <span class="entry-dates" data-i18n="expGoogleDates">Jan 2019 — Present</span>
+                <span class="entry-duration" data-i18n="expGoogleDuration">8 yrs</span>
+                <span class="entry-location" data-i18n="expGoogleLocation">Tel Aviv-Yafo</span>
               </div>
               <div class="entry-body">
                 <div class="entry-header">
-                  <h3 class="entry-company">Google · Waze</h3>
+                  <h3 class="entry-company" data-i18n="expGoogleCompany" dir="ltr">Google · Waze</h3>
                 </div>
-                <p class="entry-summary">
+                <p class="entry-summary" data-i18n="expGoogleSummary">
                   Member of the Waze Site Reliability Engineering team, keeping a global
                   navigation platform reliable, scalable, and always-on for drivers around the
                   world — and for my own friends and family. Progressed from Systems Operations
                   through SRE to Senior SRE.
                 </p>
-                <ol class="role-ladder" aria-label="Roles at Google">
+                <ol class="role-ladder" aria-label="Roles at Google" data-i18n-aria="googleRoles">
                   <li class="role-step is-latest">
-                    <span class="role-step-title">Senior Site Reliability Engineer</span>
-                    <span class="role-step-period">May 2026 — Present</span>
+                    <span class="role-step-title" data-i18n="expGoogleRole1">Senior Site Reliability Engineer</span>
+                    <span class="role-step-period" data-i18n="expGooglePeriod1">May 2026 — Present</span>
                   </li>
                   <li class="role-step">
-                    <span class="role-step-title">Site Reliability Engineer</span>
-                    <span class="role-step-period">Nov 2021 — May 2026</span>
+                    <span class="role-step-title" data-i18n="expGoogleRole2">Site Reliability Engineer</span>
+                    <span class="role-step-period" data-i18n="expGooglePeriod2">Nov 2021 — May 2026</span>
                   </li>
                   <li class="role-step">
-                    <span class="role-step-title">Systems Operations Engineer</span>
-                    <span class="role-step-period">Jan 2019 — Nov 2021</span>
+                    <span class="role-step-title" data-i18n="expGoogleRole3">Systems Operations Engineer</span>
+                    <span class="role-step-period" data-i18n="expGooglePeriod3">Jan 2019 — Nov 2021</span>
                   </li>
                 </ol>
               </div>
@@ -302,16 +325,16 @@
             <!-- ironSource -->
             <article class="timeline-entry" data-category="sre">
               <div class="entry-time">
-                <span class="entry-dates">Jun 2015 — Jan 2019</span>
-                <span class="entry-duration">3 yrs 8 mos</span>
-                <span class="entry-location">Tel Aviv</span>
+                <span class="entry-dates" data-i18n="expIronDates">Jun 2015 — Jan 2019</span>
+                <span class="entry-duration" data-i18n="expIronDuration">3 yrs 8 mos</span>
+                <span class="entry-location" data-i18n="expIronLocation">Tel Aviv</span>
               </div>
               <div class="entry-body">
                 <div class="entry-header">
-                  <h3 class="entry-company">ironSource</h3>
-                  <span class="entry-role-single">DevOps Team Leader</span>
+                  <h3 class="entry-company" dir="ltr">ironSource</h3>
+                  <span class="entry-role-single" data-i18n="expIronRole">DevOps Team Leader</span>
                 </div>
-                <p class="entry-summary">
+                <p class="entry-summary" data-i18n="expIronSummary">
                   Led the DevOps team during a period of rapid scale, owning production
                   infrastructure, automation, deployment velocity, and operational stability
                   across high-throughput services.
@@ -322,27 +345,27 @@
             <!-- Conduit -> Como -->
             <article class="timeline-entry" data-category="sre eng">
               <div class="entry-time">
-                <span class="entry-dates">Oct 2010 — May 2015</span>
-                <span class="entry-duration">4 yrs 8 mos</span>
-                <span class="entry-location">Ness Ziona</span>
+                <span class="entry-dates" data-i18n="expConduitDates">Oct 2010 — May 2015</span>
+                <span class="entry-duration" data-i18n="expConduitDuration">4 yrs 8 mos</span>
+                <span class="entry-location" data-i18n="expConduitLocation">Ness Ziona</span>
               </div>
               <div class="entry-body">
                 <div class="entry-header">
-                  <h3 class="entry-company">Conduit → Como®</h3>
+                  <h3 class="entry-company" dir="ltr">Conduit → Como®</h3>
                 </div>
-                <p class="entry-summary">
+                <p class="entry-summary" data-i18n="expConduitSummary">
                   Nearly five years spanning Conduit and its rebrand to Como. Started by leading
                   a software development team before pivoting into DevOps engineering to bridge
                   application code and production systems.
                 </p>
-                <ol class="role-ladder" aria-label="Roles at Conduit and Como">
+                <ol class="role-ladder" aria-label="Roles at Conduit and Como" data-i18n-aria="conduitRoles">
                   <li class="role-step">
-                    <span class="role-step-title">DevOps Engineer</span>
-                    <span class="role-step-period">Jun 2013 — May 2015</span>
+                    <span class="role-step-title" data-i18n="expConduitRole1">DevOps Engineer</span>
+                    <span class="role-step-period" data-i18n="expConduitPeriod1">Jun 2013 — May 2015</span>
                   </li>
                   <li class="role-step">
-                    <span class="role-step-title">Software Team Leader</span>
-                    <span class="role-step-period">Oct 2010 — May 2013</span>
+                    <span class="role-step-title" data-i18n="expConduitRole2">Software Team Leader</span>
+                    <span class="role-step-period" data-i18n="expConduitPeriod2">Oct 2010 — May 2013</span>
                   </li>
                 </ol>
               </div>
@@ -351,15 +374,15 @@
             <!-- Collcs Ltd. -->
             <article class="timeline-entry" data-category="eng">
               <div class="entry-time">
-                <span class="entry-dates">Jan 2010 — Nov 2010</span>
-                <span class="entry-duration">11 mos</span>
+                <span class="entry-dates" data-i18n="expCollcsDates">Jan 2010 — Nov 2010</span>
+                <span class="entry-duration" data-i18n="expCollcsDuration">11 mos</span>
               </div>
               <div class="entry-body">
                 <div class="entry-header">
-                  <h3 class="entry-company">Collcs Ltd.</h3>
-                  <span class="entry-role-single">Founder &amp; CTO</span>
+                  <h3 class="entry-company" dir="ltr">Collcs Ltd.</h3>
+                  <span class="entry-role-single" data-i18n="expCollcsRole">Founder &amp; CTO</span>
                 </div>
-                <p class="entry-summary">
+                <p class="entry-summary" data-i18n="expCollcsSummary">
                   Founded and architected a web platform designed for collectors to organize,
                   showcase, trade, and share their collectibles with a dedicated community.
                 </p>
@@ -369,25 +392,25 @@
             <!-- Microsoft (formerly Gteko) -->
             <article class="timeline-entry" data-category="eng early">
               <div class="entry-time">
-                <span class="entry-dates">Oct 2006 — Apr 2009</span>
-                <span class="entry-duration">2 yrs 7 mos</span>
+                <span class="entry-dates" data-i18n="expMsDates">Oct 2006 — Apr 2009</span>
+                <span class="entry-duration" data-i18n="expMsDuration">2 yrs 7 mos</span>
               </div>
               <div class="entry-body">
                 <div class="entry-header">
-                  <h3 class="entry-company">Microsoft (formerly Gteko)</h3>
+                  <h3 class="entry-company" data-i18n="expMsCompany">Microsoft (formerly Gteko)</h3>
                 </div>
-                <p class="entry-summary">
+                <p class="entry-summary" data-i18n="expMsSummary">
                   Joined Gteko ahead of its acquisition by Microsoft, wearing multiple hats
                   across software engineering, project delivery, and deep root-cause research.
                 </p>
-                <ol class="role-ladder" aria-label="Roles at Microsoft and Gteko">
+                <ol class="role-ladder" aria-label="Roles at Microsoft and Gteko" data-i18n-aria="msRoles">
                   <li class="role-step">
-                    <span class="role-step-title">Software Development Engineer &amp; Problems/Solutions Research</span>
-                    <span class="role-step-period">Oct 2006 — Apr 2009</span>
+                    <span class="role-step-title" data-i18n="expMsRole1">Software Development Engineer &amp; Problems/Solutions Research</span>
+                    <span class="role-step-period" data-i18n="expMsPeriod1">Oct 2006 — Apr 2009</span>
                   </li>
                   <li class="role-step">
-                    <span class="role-step-title">Project Manager · Gteko</span>
-                    <span class="role-step-period">2006 — 2009</span>
+                    <span class="role-step-title" data-i18n="expMsRole2">Project Manager · Gteko</span>
+                    <span class="role-step-period" data-i18n="expMsPeriod2">2006 — 2009</span>
                   </li>
                 </ol>
               </div>
@@ -396,16 +419,16 @@
             <!-- IDF -->
             <article class="timeline-entry" data-category="early">
               <div class="entry-time">
-                <span class="entry-dates">Oct 2003 — Aug 2006</span>
-                <span class="entry-duration">2 yrs 11 mos</span>
-                <span class="entry-location">IDF Military Police</span>
+                <span class="entry-dates" data-i18n="expIdfDates">Oct 2003 — Aug 2006</span>
+                <span class="entry-duration" data-i18n="expIdfDuration">2 yrs 11 mos</span>
+                <span class="entry-location" data-i18n="expIdfLocation">IDF Military Police</span>
               </div>
               <div class="entry-body">
                 <div class="entry-header">
-                  <h3 class="entry-company">Computer Crime Investigation Division</h3>
-                  <span class="entry-role-single">Investigator &amp; Course Commander</span>
+                  <h3 class="entry-company" data-i18n="expIdfCompany">Computer Crime Investigation Division</h3>
+                  <span class="entry-role-single" data-i18n="expIdfRole">Investigator &amp; Course Commander</span>
                 </div>
-                <p class="entry-summary">
+                <p class="entry-summary" data-i18n="expIdfSummary">
                   Served in the IDF Military Police Computer Crime Investigation Division,
                   working on digital investigations and forensics, and led the Computer CID
                   training course multiple times.
@@ -421,9 +444,9 @@
     <section class="section" id="offline" aria-labelledby="offline-heading">
       <div class="container section-layout">
         <aside class="section-aside reveal">
-          <p class="section-kicker">03 / Offline</p>
-          <h2 class="section-heading" id="offline-heading">Outside of work</h2>
-          <p class="section-note">
+          <p class="section-kicker" data-i18n="offlineKicker">03 / Offline</p>
+          <h2 class="section-heading" id="offline-heading" data-i18n="offlineHeading">Outside of work</h2>
+          <p class="section-note" data-i18n="offlineNote">
             Tinkering with physical systems, sharpening focus, and spending time with family.
           </p>
         </aside>
@@ -432,7 +455,7 @@
           <div class="interests-grid">
             <article class="interest-card">
               <div class="interest-head">
-                <span class="interest-tag">Hardware &amp; Automation</span>
+                <span class="interest-tag" data-i18n="interest1Tag">Hardware &amp; Automation</span>
                 <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="6" y="6" width="12" height="12" rx="2"></rect>
                   <rect x="9" y="9" width="6" height="6"></rect>
@@ -446,34 +469,34 @@
                   <line x1="18" y1="15" x2="22" y2="15"></line>
                 </svg>
               </div>
-              <h3 class="interest-title">ESP32, DIY &amp; Smart Home</h3>
-              <p class="interest-desc">
+              <h3 class="interest-title" data-i18n="interest1Title">ESP32, DIY &amp; Smart Home</h3>
+              <p class="interest-desc" data-i18n="interest1Desc">
                 I love building things that cross from code into the physical world — custom
                 sensors and controllers on ESP32 and similar boards, alongside designing and
                 maintaining my own smart home setup.
               </p>
-              <div class="interest-spec">ESP32 · Sensors · Smart Home</div>
+              <div class="interest-spec" data-i18n="interest1Spec">ESP32 · Sensors · Smart Home</div>
             </article>
 
             <article class="interest-card interest-card--warm">
               <div class="interest-head">
-                <span class="interest-tag">Craft &amp; Workshop</span>
+                <span class="interest-tag" data-i18n="interest2Tag">Craft &amp; Workshop</span>
                 <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
                 </svg>
               </div>
-              <h3 class="interest-title">Woodworking &amp; Hands-On DIY</h3>
-              <p class="interest-desc">
+              <h3 class="interest-title" data-i18n="interest2Title">Woodworking &amp; Hands-On DIY</h3>
+              <p class="interest-desc" data-i18n="interest2Desc">
                 Stepping away from screens to work with real timber, tools, and joinery. There’s
                 nothing quite like planning a project from scratch and ending the weekend with
                 something solid you built by hand.
               </p>
-              <div class="interest-spec">Woodworking · Home DIY · Physical Making</div>
+              <div class="interest-spec" data-i18n="interest2Spec">Woodworking · Home DIY · Physical Making</div>
             </article>
 
             <article class="interest-card">
               <div class="interest-head">
-                <span class="interest-tag">Competitive Sport</span>
+                <span class="interest-tag" data-i18n="interest3Tag">Competitive Sport</span>
                 <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"></circle>
                   <circle cx="12" cy="12" r="5"></circle>
@@ -484,33 +507,33 @@
                   <line x1="19" y1="12" x2="22" y2="12"></line>
                 </svg>
               </div>
-              <h3 class="interest-title">IPSC Practical Shooting</h3>
-              <p class="interest-desc">
+              <h3 class="interest-title" data-i18n="interest3Title">IPSC Practical Shooting</h3>
+              <p class="interest-desc" data-i18n="interest3Desc">
                 Competing in IPSC practical shooting with a CZ Shadow 2 (9mm). It’s an intense
                 blend of stage planning, precision, movement, and staying completely composed
                 against the clock.
               </p>
-              <div class="interest-spec">IPSC Competition · CZ Shadow 2 · 9mm</div>
+              <div class="interest-spec" data-i18n="interest3Spec">IPSC Competition · CZ Shadow 2 · 9mm</div>
             </article>
 
             <article class="interest-card">
               <div class="interest-head">
-                <span class="interest-tag">Movement &amp; Focus</span>
+                <span class="interest-tag" data-i18n="interest4Tag">Movement &amp; Focus</span>
                 <svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 20L10.5 7.5L14.5 14L17 10L21 20H4Z"></path>
                 </svg>
               </div>
-              <h3 class="interest-title">Bouldering</h3>
-              <p class="interest-desc">
+              <h3 class="interest-title" data-i18n="interest4Title">Bouldering</h3>
+              <p class="interest-desc" data-i18n="interest4Desc">
                 Picked up bouldering over the past year and quickly got hooked. Every route is
                 a physical debugging problem — testing sequences, adjusting balance, and
                 iterating until the move clicks.
               </p>
-              <div class="interest-spec">Bouldering · Problem-Solving on the Wall</div>
+              <div class="interest-spec" data-i18n="interest4Spec">Bouldering · Problem-Solving on the Wall</div>
             </article>
           </div>
 
-          <p class="home-note">
+          <p class="home-note" data-i18n-html="homeNote">
             <strong>Home base:</strong> Married and proud father of three, living in
             <strong>Kfar Saba, Israel</strong> — where most of those smart-home sensors and
             woodworking builds actually end up.
@@ -523,14 +546,14 @@
     <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container section-layout">
         <aside class="section-aside reveal">
-          <p class="section-kicker">04 / Contact</p>
-          <h2 class="section-heading" id="contact-heading">Say hello</h2>
-          <p class="section-note">Direct, simple, no contact-form black holes.</p>
+          <p class="section-kicker" data-i18n="contactKicker">04 / Contact</p>
+          <h2 class="section-heading" id="contact-heading" data-i18n="contactHeading">Say hello</h2>
+          <p class="section-note" data-i18n="contactNote">Direct, simple, no contact-form black holes.</p>
         </aside>
 
         <div class="reveal">
-          <h3 class="contact-lead">Always glad to connect.</h3>
-          <p class="contact-copy">
+          <h3 class="contact-lead" data-i18n="contactLead">Always glad to connect.</h3>
+          <p class="contact-copy" data-i18n="contactCopy">
             Whether you want to talk large-scale reliability, swap ESP32 and smart-home ideas,
             compare woodworking notes, chat IPSC or bouldering, or just say hi — drop me a line.
           </p>
@@ -538,8 +561,8 @@
           <div class="contact-grid">
             <div class="contact-channel">
               <div>
-                <div class="channel-label">Email</div>
-                <div class="channel-value">ido@idodiamant.com</div>
+                <div class="channel-label" data-i18n="channelEmailLabel">Email</div>
+                <div class="channel-value" dir="ltr">ido@idodiamant.com</div>
               </div>
               <div class="channel-actions">
                 <a href="mailto:ido@idodiamant.com" id="contact-email-link" class="chip-action">
@@ -547,22 +570,22 @@
                     <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                     <path d="M22 6l-10 7L2 6"></path>
                   </svg>
-                  <span>Send email</span>
+                  <span data-i18n="channelSendEmail">Send email</span>
                 </a>
                 <button type="button" id="copy-email-btn" class="chip-action" data-email="ido@idodiamant.com">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                   </svg>
-                  <span id="copy-email-label">Copy address</span>
+                  <span id="copy-email-label" data-i18n="channelCopyEmail">Copy address</span>
                 </button>
               </div>
             </div>
 
             <div class="contact-channel">
               <div>
-                <div class="channel-label">LinkedIn</div>
-                <div class="channel-value">linkedin.com/in/idodiamant</div>
+                <div class="channel-label" data-i18n="channelLinkedinLabel">LinkedIn</div>
+                <div class="channel-value" dir="ltr">linkedin.com/in/idodiamant</div>
               </div>
               <div class="channel-actions">
                 <a
@@ -572,11 +595,11 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
                     <polyline points="7 7 17 7 17 17"></polyline>
                   </svg>
-                  <span>View profile</span>
+                  <span data-i18n="channelViewProfile">View profile</span>
                 </a>
               </div>
             </div>
@@ -588,11 +611,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="footer-year">2026</span> Ido Diamant · Kfar Saba, Israel</span>
-      <span class="footer-domains">idodiamant.com · idodiamant.me</span>
+      <span>© <span id="footer-year">2026</span> <span data-i18n="footerCredit">Ido Diamant · Kfar Saba, Israel</span></span>
+      <span class="footer-domains" dir="ltr">idodiamant.com · idodiamant.me</span>
     </div>
   </footer>
 
+  <script src="translations.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -85,17 +85,23 @@
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const timelineEntries = Array.from(document.querySelectorAll('.timeline-entry'));
   const countLabel = document.getElementById('timeline-count');
+  let activeFilter = 'all';
 
-  const spanMeta = {
-    all: '2003 — Present · 6 chapters',
-    sre: '2013 — Present · 3 chapters',
-    eng: '2006 — 2015 · 3 chapters',
-    early: '2003 — 2009 · 2 chapters',
+  const translations = window.SITE_TRANSLATIONS || {};
+  let currentLang = document.documentElement.lang === 'he' ? 'he' : 'en';
+
+  const getDict = (lang) => translations[lang] || translations.en || {};
+
+  const updateTimelineCount = () => {
+    const dict = getDict(currentLang);
+    if (countLabel && dict.spanMeta && dict.spanMeta[activeFilter]) {
+      countLabel.textContent = dict.spanMeta[activeFilter];
+    }
   };
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter || 'all';
+      activeFilter = btn.dataset.filter || 'all';
 
       filterBtns.forEach((b) => {
         const active = b === btn;
@@ -105,22 +111,20 @@
 
       timelineEntries.forEach((entry) => {
         const cats = (entry.dataset.category || '').split(/\s+/);
-        const visible = filter === 'all' || cats.includes(filter);
+        const visible = activeFilter === 'all' || cats.includes(activeFilter);
         entry.classList.toggle('is-hidden', !visible);
       });
 
-      if (countLabel && spanMeta[filter]) {
-        countLabel.textContent = spanMeta[filter];
-      }
+      updateTimelineCount();
     });
   });
 
   // Copy email with accessible confirmation
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
-  if (copyBtn && copyLabel) {
-    let resetTimer = null;
+  let copyResetTimer = null;
 
+  if (copyBtn && copyLabel) {
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.dataset.email || 'ido@idodiamant.com';
       let copied = false;
@@ -150,13 +154,122 @@
         document.body.removeChild(tempInput);
       }
 
+      const dict = getDict(currentLang);
       copyBtn.classList.add('is-copied');
-      copyLabel.textContent = copied ? 'Copied' : email;
-      if (resetTimer) clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
+      copyLabel.textContent = copied ? (dict.text && dict.text.channelCopied) || 'Copied' : email;
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        const latestDict = getDict(currentLang);
         copyBtn.classList.remove('is-copied');
-        copyLabel.textContent = 'Copy address';
+        copyLabel.textContent =
+          (latestDict.text && latestDict.text.channelCopyEmail) || 'Copy address';
       }, 2200);
     });
   }
+
+  // Language switcher (EN / HE with RTL layout)
+  const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+  const descMeta = document.querySelector('meta[name="description"]');
+
+  const applyLanguage = (lang, persist) => {
+    const normalized = lang === 'he' ? 'he' : 'en';
+    const dict = getDict(normalized);
+    if (!dict.text) return;
+
+    currentLang = normalized;
+    document.documentElement.lang = normalized;
+    document.documentElement.dir = normalized === 'he' ? 'rtl' : 'ltr';
+
+    if (dict.meta) {
+      if (dict.meta.title) document.title = dict.meta.title;
+      if (descMeta && dict.meta.description) {
+        descMeta.setAttribute('content', dict.meta.description);
+      }
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && Object.prototype.hasOwnProperty.call(dict.text, key)) {
+        el.textContent = dict.text[key];
+      }
+    });
+
+    if (dict.html) {
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (key && Object.prototype.hasOwnProperty.call(dict.html, key)) {
+          el.innerHTML = dict.html[key];
+        }
+      });
+    }
+
+    if (dict.aria) {
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (key && Object.prototype.hasOwnProperty.call(dict.aria, key)) {
+          el.setAttribute('aria-label', dict.aria[key]);
+        }
+      });
+    }
+
+    if (dict.alt) {
+      document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (key && Object.prototype.hasOwnProperty.call(dict.alt, key)) {
+          el.setAttribute('alt', dict.alt[key]);
+        }
+      });
+    }
+
+    if (copyBtn && copyBtn.classList.contains('is-copied') && copyLabel) {
+      copyLabel.textContent = dict.text.channelCopied || 'Copied';
+    }
+
+    updateTimelineCount();
+
+    langButtons.forEach((btn) => {
+      const active = btn.dataset.lang === normalized;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem('idodiamant-lang', normalized);
+      } catch (_) {}
+
+      try {
+        const url = new URL(window.location.href);
+        if (normalized === 'he') {
+          url.searchParams.set('lang', 'he');
+        } else {
+          url.searchParams.delete('lang');
+        }
+        window.history.replaceState(null, '', url.toString());
+      } catch (_) {}
+    }
+  };
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextLang = btn.dataset.lang || 'en';
+      if (nextLang !== currentLang) {
+        applyLanguage(nextLang, true);
+      }
+    });
+  });
+
+  // Initialize language from URL (?lang=he|en) or saved localStorage preference
+  const detectInitialLang = () => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      if (urlLang === 'he' || urlLang === 'en') return urlLang;
+      const saved = localStorage.getItem('idodiamant-lang');
+      if (saved === 'he' || saved === 'en') return saved;
+    } catch (_) {}
+    return 'en';
+  };
+
+  applyLanguage(detectInitialLang(), false);
 })();
